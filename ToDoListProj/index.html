@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0\">
+        <title>To-Do-List</title>
+        <style>
+            .todo-container{
+                width: 300px;
+                margin: 50px;
+                padding: 20px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+
+            }
+            /*remove default list styling for the todo list*/
+            .todo-list
+            {
+                list-style-type: none;
+                padding: 0;
+            }
+
+            /* styles each list item in the todo list*/
+            li
+            {
+                margin: 10px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            /* adds spacing for the buttons in list items*/
+
+        </style>
+        <script>
+            function addTask()
+            {
+                const input = document.getElementById("taskInput");
+                const taskText = input.value.trim();
+                
+                if (taskText !== "") {
+                    const ul = document.getElementById("todoList");
+
+                    //create new list item
+                    const li = document.createElement("li");
+                   
+                    //create task text element
+                    const span = document.createElement('span');
+                    //setting the text of the span element to the text inputed by the user
+                    span.textContent = taskText;
+
+                    //create a edit button to be next to the added list item
+                    const editButton = document.createElement("button");
+                    //setting what the button says to edit
+                    editButton.textContent = "Edit";
+                    editButton.onclick = () => editTask(span);
+
+                    //create remove button
+                    const removeButton = document.createElement("button");
+                    removeButton.textContent = "Delete";
+                    //im assuming that the below code overided the fucntion of the onclick for the new remove button
+                    removeButton.onclick = () => removeTask(li);
+
+
+
+                    //ok so my understanding here is that the span and 2 buttons below are appended to the 'li' for lack of better words object
+                    //then the li is attached to the end of the 'ul' un ordered list.
+
+                    //appending the buttons and text to the list item 
+                    li.appendChild(span);
+                    li.appendChild(editButton);
+                    li.appendChild(removeButton);
+
+                    //Append list item to the list
+                    ul.appendChild(li);
+                }
+                else
+                {
+                    alert("Please enter a valid task");
+                }
+                
+            }
+
+            function editTask (span)
+            {
+                //prompt the user to enter a new task description
+                const newTask = prompt("Edit your task:", span.textContent);
+
+                //update the task only if the imput is not null or empty 
+                if (newTask!== null && newTask.trim() !== "") 
+                {
+                    span.textContent = newTask.trim(); //set the new task txt
+                }
+                
+            }
+            //delete a task
+            function removeTask(task)
+            {
+                const list = document.getElementById("todoList");
+                list.removeChild(task);
+            }
+        </script>
+    </head>
+    <body>
+        
+        <div class="todo-container">
+            <h1>To-Do-List</h1>
+
+            <!--Input felid to add new tasks-->
+            <input type="text" id="taskInput" placeholder="Add new task">
+
+            <!--Button to add new task to the list-->
+            <button class="add-btn" onclick="addTask()">Add Task</button>
+
+            <!--Unordered List to display the tasks-->
+            <ul class="todo-List" id="todoList"></ul>
+        </div>
+    </body>
+</html>
